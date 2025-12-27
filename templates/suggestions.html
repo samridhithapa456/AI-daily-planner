@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Suggestions - AI Daily Planner{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <h1 class="text-4xl font-bold text-white mb-8">
+        <i class="fas fa-lightbulb text-yellow-300"></i> AI Suggestions
+    </h1>
+
+    {% if suggestions %}
+        <div class="space-y-6">
+            {% for suggestion in suggestions %}
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-8 card-shadow text-white">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3">{{ suggestion.task }}</h3>
+                        <p class="text-blue-100 mb-4">
+                            <i class="fas fa-clock"></i> Suggested Time: <strong>{{ suggestion.suggested_time[:10] }} {{ suggestion.suggested_time[11:16] }}</strong>
+                        </p>
+                        <div class="flex space-x-4">
+                            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                                <i class="fas fa-flag"></i> {{ suggestion.priority|upper }}
+                            </span>
+                            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                                📊 {{ (suggestion.confidence * 100)|int }}% Confidence
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-5xl font-bold">{{ (suggestion.confidence * 100)|int }}%</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-12 bg-white bg-opacity-20 rounded-lg">
+            <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+            <p class="text-white text-xl">No pending tasks to suggest</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Daily Planner{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Welcome Section -->
+    <div class="text-center text-white mb-12">
+        <h1 class="text-5xl font-bold mb-2">🎯 Welcome, {{ user_name }}!</h1>
+        <p class="text-xl text-gray-200">Let's plan your day wisely</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Total Todos -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-6 card-shadow hover:bg-opacity-30 transition">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-200 text-sm">Total Tasks</p>
+                    <p class="text-4xl font-bold text-white">{{ total_todos }}</p>
+                </div>
+                <i class="fas fa-tasks text-5xl text-blue-300 opacity-50"></i>
+            </div>
+        </div>
+
+        <!-- Completed -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-6 card-shadow hover:bg-opacity-30 transition">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-200 text-sm">Completed</p>
+                    <p class="text-4xl font-bold text-white">{{ completed }}</p>
+                </div>
+                <i class="fas fa-check-circle text-5xl text-green-300 opacity-50"></i>
+            </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-6 card-shadow hover:bg-opacity-30 transition">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-200 text-sm">Pending</p>
+                    <p class="text-4xl font-bold text-white">{{ pending_todos }}</p>
+                </div>
+                <i class="fas fa-hourglass-end text-5xl text-yellow-300 opacity-50"></i>
+            </div>
+        </div>
+
+        <!-- Productivity Score -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-6 card-shadow hover:bg-opacity-30 transition">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-200 text-sm">Productivity</p>
+                    <p class="text-4xl font-bold text-white">{{ score }}%</p>
+                </div>
+                <i class="fas fa-chart-line text-5xl text-red-300 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Add Todo Card -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-8 card-shadow">
+            <h2 class="text-2xl font-bold text-white mb-6">
+                <i class="fas fa-plus-circle text-yellow-300"></i> Add New Todo
+            </h2>
+            <form id="add-todo-form" class="space-y-4">
+                <input type="text" placeholder="Task name" id="task-input" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+                       required>
+                
+                <select id="category-input" 
+                        class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white focus:outline-none focus:ring-2 focus:ring-yellow-300">
+                    <option value="Work" class="text-gray-800">Work</option>
+                    <option value="Personal" class="text-gray-800">Personal</option>
+                    <option value="Health" class="text-gray-800">Health</option>
+                </select>
+
+                <input type="date" id="deadline-input" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white focus:outline-none focus:ring-2 focus:ring-yellow-300"
+                       required>
+
+                <select id="priority-input" 
+                        class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white focus:outline-none focus:ring-2 focus:ring-yellow-300">
+                    <option value="high" class="text-gray-800">High Priority</option>
+                    <option value="medium" class="text-gray-800">Medium Priority</option>
+                    <option value="low" class="text-gray-800">Low Priority</option>
+                </select>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 font-bold py-3 rounded-lg hover:shadow-lg transition">
+                    <i class="fas fa-check"></i> Add Todo
+                </button>
+            </form>
+        </div>
+
+        <!-- Add Event Card -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-8 card-shadow">
+            <h2 class="text-2xl font-bold text-white mb-6">
+                <i class="fas fa-calendar-plus text-green-300"></i> Add Event
+            </h2>
+            <form id="add-event-form" class="space-y-4">
+                <input type="text" placeholder="Event title" id="event-title" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-300"
+                       required>
+                
+                <input type="datetime-local" id="event-start" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white focus:outline-none focus:ring-2 focus:ring-green-300"
+                       required>
+
+                <input type="datetime-local" id="event-end" 
+                       class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white focus:outline-none focus:ring-2 focus:ring-green-300"
+                       required>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-green-400 to-teal-400 text-gray-900 font-bold py-3 rounded-lg hover:shadow-lg transition">
+                    <i class="fas fa-check"></i> Add Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Motivational Quote -->
+    <div class="bg-gradient-to-r from-pink-500 to-rose-500 rounded-lg p-8 card-shadow text-white text-center">
+        <p class="text-2xl font-bold mb-2">✨ You've got this!</p>
+        <p class="text-lg">Stay focused, stay productive. One task at a time.</p>
+    </div>
+</div>
+
+<script>
+    // Add Todo
+    document.getElementById('add-todo-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const data = {
+            task: document.getElementById('task-input').value,
+            category: document.getElementById('category-input').value,
+            deadline: document.getElementById('deadline-input').value,
+            priority: document.getElementById('priority-input').value
+        };
+
+        try {
+            const response = await fetch('/api/add-todo', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('✅ Todo added successfully!');
+                document.getElementById('add-todo-form').reset();
+                setTimeout(() => location.reload(), 500);
+            }
+        } catch (error) {
+            alert('❌ Error adding todo');
+            console.error(error);
+        }
+    });
+
+    // Add Event
+    document.getElementById('add-event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const data = {
+            title: document.getElementById('event-title').value,
+            start_time: document.getElementById('event-start').value,
+            end_time: document.getElementById('event-end').value,
+            priority: 'medium'
+        };
+
+        try {
+            const response = await fetch('/api/add-event', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('✅ Event added successfully!');
+                document.getElementById('add-event-form').reset();
+                setTimeout(() => location.reload(), 500);
+            }
+        } catch (error) {
+            alert('❌ Error adding event');
+            console.error(error);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "task": "create AI project",
+    "category": "personal",
+    "deadline": "2025-12-10",
+    "priority": "high",
+    "completed": false,
+    "created_at": "2025-12-10T02:38:22.277003"
+  },
+  {
+    "id": 2,
+    "task": "study",
+    "category": "personal",
+    "deadline": "2025-122-11",
+    "priority": "medium",
+    "completed": false,
+    "created_at": "2025-12-10T02:56:28.951073"
+  },
+  {
+    "id": 3,
+    "task": "study",
+    "category": "Personal",
+    "deadline": "2025-12-11",
+    "priority": "high",
+    "completed": false,
+    "created_at": "2025-12-10T08:42:23.325274"
+  }
+]

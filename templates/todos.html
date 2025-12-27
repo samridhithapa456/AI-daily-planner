@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Todos - AI Daily Planner{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <h1 class="text-4xl font-bold text-white mb-8">
+        <i class="fas fa-tasks text-yellow-300"></i> Your Tasks
+    </h1>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="bg-white bg-opacity-20 rounded-lg p-4 text-white text-center">
+            <p class="text-2xl font-bold">{{ todos|length }}</p>
+            <p class="text-sm text-gray-200">Total Tasks</p>
+        </div>
+        <div class="bg-white bg-opacity-20 rounded-lg p-4 text-white text-center">
+            <p class="text-2xl font-bold">{{ pending_count }}</p>
+            <p class="text-sm text-gray-200">Pending</p>
+        </div>
+        <div class="bg-white bg-opacity-20 rounded-lg p-4 text-white text-center">
+            <p class="text-2xl font-bold">{{ todos|length - pending_count }}</p>
+            <p class="text-sm text-gray-200">Completed</p>
+        </div>
+    </div>
+
+    <!-- Todos List -->
+    <div class="space-y-4">
+        {% if todos %}
+            {% for todo in todos %}
+            <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-6 card-shadow hover:bg-opacity-30 transition">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="todo-checkbox w-6 h-6 cursor-pointer" 
+                                   data-id="{{ todo.id }}" {% if todo.completed %}checked{% endif %}>
+                            <div>
+                                <h3 class="text-xl font-bold text-white {% if todo.completed %}line-through opacity-50{% endif %}">
+                                    {{ todo.task }}
+                                </h3>
+                                <p class="text-gray-300 text-sm">
+                                    <span class="inline-block bg-blue-500 text-white px-3 py-1 rounded-full text-xs mr-2">
+                                        {{ todo.category }}
+                                    </span>
+                                    <span class="inline-block bg-purple-500 text-white px-3 py-1 rounded-full text-xs mr-2">
+                                        {{ todo.priority|upper }}
+                                    </span>
+                                    <i class="fas fa-calendar"></i> {{ todo.deadline }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="delete-btn text-red-300 hover:text-red-500 transition" data-id="{{ todo.id }}">
+                        <i class="fas fa-trash-alt text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-12">
+                <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+                <p class="text-white text-xl">No tasks yet! 🎉</p>
+                <p class="text-gray-300">Go to Dashboard to add your first task</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Mark as completed
+    document.querySelectorAll('.todo-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', async (e) => {
+            const todoId = e.target.dataset.id;
+            
+            try {
+                const response = await fetch(`/api/mark-completed/${todoId}`, { method: 'POST' });
+                if (response.ok) {
+                    location.reload();
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        });
+    });
+
+    // Delete todo
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const todoId = e.currentTarget.dataset.id;
+            
+            if (confirm('Are you sure?')) {
+                try {
+                    const response = await fetch(`/api/delete-todo/${todoId}`, { method: 'DELETE' });
+                    if (response.ok) {
+                        location.reload();
+                    }
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
